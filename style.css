@@ -1,0 +1,140 @@
+   /* Menggunakan font Inter sebagai default */
+   body {
+       font-family: 'Inter', sans-serif;
+   }
+
+   /* Konfigurasi warna kustom untuk mode terang dan gelap */
+   :root {
+       --bg-light: #F7F9FB;
+       --bg-dark: #1E1E1E;
+       --card-light: #ffffff;
+       --card-dark: #2D2D2D;
+       /* Sedikit lebih terang dari bg-dark */
+       --text-light: #1F2937;
+       /* Tailwind gray-800 */
+       --text-dark: #F3F4F6;
+       /* Tailwind gray-100 */
+       --accent-green-light: #2E7D32;
+       --accent-green-dark: #00E676;
+       --accent-red-light: #D32F2F;
+       --accent-red-dark: #FF5252;
+       --cta-light: #FFA726;
+       --cta-dark: #FFB74D;
+   }
+
+   /* Terapkan variabel warna ke Tailwind dark mode */
+   html.dark {
+       color-scheme: dark;
+       color: white;
+   }
+
+   .h2-hero {
+       color: var(--accent-green-light);
+       text-align: center;
+       font-size: 2rem;
+       font-weight: 800;
+   }
+
+   body {
+       background-color: var(--bg-light);
+       color: var(--text-light);
+       transition: background-color 0.3s ease, color 0.3s ease;
+   }
+
+   html.dark body {
+       background-color: var(--bg-dark);
+       color: var(--text-dark);
+   }
+
+   /* Glassmorphism Header */
+   .header-glass {
+       background: rgba(255, 255, 255, 0.7);
+       backdrop-filter: blur(10px);
+       -webkit-backdrop-filter: blur(10px);
+       border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+   }
+
+   html.dark .header-glass {
+       background: rgba(30, 30, 30, 0.7);
+       border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+       color: white;
+   }
+
+   /* Kustomisasi elemen UI */
+   .card {
+       background-color: var(--card-light);
+       transition: background-color 0.3s ease;
+   }
+
+   html.dark .card {
+       background-color: var(--card-dark);
+       color: white;
+   }
+
+   /* Warna aksen untuk elemen UI */
+   .text-income {
+       color: var(--accent-green-light);
+   }
+
+   .text-expense {
+       color: var(--accent-red-light);
+   }
+
+   html.dark .text-income {
+       color: var(--accent-green-dark);
+   }
+
+   html.dark .text-expense {
+       color: var(--accent-red-dark);
+   }
+
+   .bg-cta {
+       background-color: var(--cta-light);
+   }
+
+   .hover\:bg-cta-dark:hover {
+       background-color: #F59E0B;
+   }
+
+   /* Sedikit lebih gelap */
+   html.dark .bg-cta {
+       background-color: var(--cta-dark);
+   }
+
+   html.dark .hover\:bg-cta-dark:hover {
+       background-color: #FDBA74;
+   }
+
+   /* Sedikit lebih terang */
+
+   /* Kustomisasi slider */
+   input[type="range"]::-webkit-slider-thumb {
+       background-color: var(--cta-light);
+   }
+
+   input[type="range"]::-moz-range-thumb {
+       background-color: var(--cta-light);
+   }
+
+   html.dark input[type="range"]::-webkit-slider-thumb {
+       background-color: var(--cta-dark);
+   }
+
+   html.dark input[type="range"]::-moz-range-thumb {
+       background-color: var(--cta-dark);
+   }
+
+   /* Container untuk chart agar responsif */
+   .chart-container {
+       position: relative;
+       height: 300px;
+       /* Tinggi default */
+       width: 100%;
+   }
+
+   @media (min-width: 768px) {
+       .chart-container {
+           height: 400px;
+           /* Tinggi lebih besar di desktop */
+       }
+   }

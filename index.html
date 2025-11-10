@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBudget Planner</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900">
+
+    <!-- Header -->
+    <header class="header-glass sticky top-0 z-50 rounded-b-lg shadow-sm">
+        <nav class="container mx-auto max-w-6xl px-4 md:px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-income">SmartBudget 💡</h1>
+            <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2 rounded-full text-2xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">
+                <span id="theme-icon"></span> <!-- Ikon diatur oleh JS -->
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto max-w-6xl p-4 md:p-8 space-y-8">
+
+        <!-- 1. Hero / Input Section -->
+        <section class="card p-6 rounded-xl shadow-lg">
+            <h2 class="h2-hero">
+                Atur Keuanganmu Lebih Cerdas Setiap Bulan 💰
+            </h2>
+            
+            <!-- Income Input -->
+            <div class="mb-6">
+                <label for="income-input" class="block text-lg font-semibold mb-2">Total Pendapatan Bulanan</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">Rp</span>
+                    <input type="number" id="income-input" placeholder="5000000" class="w-full pl-10 pr-4 py-3 rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-lg focus:ring-2 focus:ring-green-500 outline-none">
+                </div>
+            </div>
+            
+            <!-- Expense Input Form -->
+            <h3 class="text-xl font-semibold mb-4">Tambah Pengeluaran</h3>
+            <form id="expense-form" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                <div>
+                    <label for="expense-category" class="block text-sm font-medium mb-1">Kategori</label>
+                    <select id="expense-category" class="w-full p-2.5 rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:ring-2 focus:ring-orange-500 outline-none">
+                        <option value="Kebutuhan Pokok">🏠 Kebutuhan Pokok</option>
+                        <option value="Transportasi">🚗 Transportasi</option>
+                        <option value="Hiburan">🎬 Hiburan</option>
+                        <option value="Tabungan">💼 Tabungan</option>
+                        <option value="Lainnya">🛒 Lainnya</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="expense-name" class="block text-sm font-medium mb-1">Nama/Deskripsi</label>
+                    <input type="text" id="expense-name" placeholder="Contoh: Listrik" required class="w-full p-2.5 rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:ring-2 focus:ring-orange-500 outline-none">
+                </div>
+                <div>
+                    <label for="expense-amount" class="block text-sm font-medium mb-1">Nominal (Rp)</label>
+                    <input type="number" id="expense-amount" placeholder="50000" required class="w-full p-2.5 rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:ring-2 focus:ring-orange-500 outline-none">
+                </div>
+                <button type="submit" class="w-full bg-cta text-white font-bold p-2.5 rounded-md transition-all shadow-md h-11 hover:bg-cta-dark">+ Tambah</button>
+            </form>
+        </section>
+
+        <!-- 2. Summary Section -->
+        <section id="summary-section" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="card p-6 rounded-xl shadow-lg text-center">
+                <h3 class="text-lg font-semibold text-gray-500 dark:text-gray-400 mb-2">💵 Pendapatan</h3>
+                <p id="total-income" class="text-3xl font-bold text-income">Rp 0</p>
+            </div>
+            <div class="card p-6 rounded-xl shadow-lg text-center">
+                <h3 class="text-lg font-semibold text-gray-500 dark:text-gray-400 mb-2">💸 Pengeluaran</h3>
+                <p id="total-expense" class="text-3xl font-bold text-expense">Rp 0</p>
+            </div>
+            <div class="card p-6 rounded-xl shadow-lg text-center">
+                <h3 class="text-lg font-semibold text-gray-500 dark:text-gray-400 mb-2">💰 Sisa Anggaran</h3>
+                <p id="balance" class="text-3xl font-bold">Rp 0</p>
+            </div>
+        </section>
+
+        <!-- 3. Chart & Expense List Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Chart Section -->
+            <div class="card p-6 rounded-xl shadow-lg">
+                <h3 class="text-xl font-semibold mb-4 text-center">Distribusi Pengeluaran</h3>
+                <div class="chart-container">
+                    <canvas id="expense-chart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Expense List Section -->
+            <div class="card p-6 rounded-xl shadow-lg">
+                <h3 class="text-xl font-semibold mb-4">Daftar Pengeluaran</h3>
+                <div id="expense-list" class="max-h-96 overflow-y-auto space-y-3 pr-2">
+                    <p id="empty-list-msg" class="text-gray-500 dark:text-gray-400 text-center py-4">Belum ada pengeluaran.</p>
+                    <!-- Daftar pengeluaran akan di-render di sini oleh JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Simulation & Reset Section -->
+        <section class="card p-6 rounded-xl shadow-lg">
+            <h3 class="text-xl font-semibold mb-4">Simulasi Anggaran</h3>
+            <div class="flex flex-col md:flex-row gap-4 items-center mb-4">
+                <label for="simulation-slider" class="font-medium whitespace-nowrap">Jika pengeluaran naik:</label>
+                <input type="range" id="simulation-slider" min="0" max="50" value="0" class="flex-1 w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700">
+                <span id="simulation-percent" class="font-bold w-12 text-center text-lg">0%</span>
+            </div>
+            <div id="simulation-result" class="mt-4 p-4 rounded-md bg-blue-50 dark:bg-gray-800 border border-blue-200 dark:border-blue-700 text-blue-800 dark:text-blue-100 text-center font-medium">
+                Geser slider untuk melihat simulasi sisa anggaran Anda.
+            </div>
+            
+            <!-- Reset Button -->
+            <div class="text-center mt-8">
+                <button id="reset-data" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition-all shadow-md">
+                    Reset Semua Data
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center mt-8 text-gray-500 dark:text-gray-400 text-sm">
+            <p>© 2025 SmartBudget Planner — Buat keuanganmu tetap sehat 💼</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script src="main.js"></script>
+</body>
+</html>
